@@ -1,3 +1,37 @@
+:root {
+  --bg: #0f0f17;
+  --text: #e0e0e0;
+  --canvas-bg: #1a1a25;
+  --canvas-border: #2a2a3a;
+  --accent: #7aa2f7;
+  --label: #555570;
+  --controls-text: #888;
+  --kbd-bg: #22223a;
+  --kbd-border: #3a3a5a;
+  --kbd-text: #aaa;
+  --btn-bg: #22223a;
+  --btn-text: #e0e0e0;
+  --btn-border: #3a3a5a;
+  --shadow: var(--shadow);
+}
+
+body.light {
+  --bg: #f2f3f8;
+  --text: #22232e;
+  --canvas-bg: #ffffff;
+  --canvas-border: #c5c8d6;
+  --accent: #3d5fc4;
+  --label: #6a6d85;
+  --controls-text: #4a4c60;
+  --kbd-bg: #e4e6f0;
+  --kbd-border: #b5b9cc;
+  --kbd-text: #33354a;
+  --btn-bg: #e4e6f0;
+  --btn-text: #22232e;
+  --btn-border: #b5b9cc;
+  --shadow: rgba(40, 40, 70, 0.25);
+}
+
 *, *::before, *::after {
   box-sizing: border-box;
   margin: 0;
@@ -5,8 +39,8 @@
 }
 
 body {
-  background: #0f0f17;
-  color: #e0e0e0;
+  background: var(--bg);
+  color: var(--text);
   font-family: system-ui, -apple-system, sans-serif;
   display: flex;
   align-items: center;
@@ -27,8 +61,8 @@ body {
 
 #board {
   display: block;
-  border: 1px solid #2a2a3a;
-  background: #1a1a25;
+  border: 1px solid var(--canvas-border);
+  background: var(--canvas-bg);
   border-radius: 4px;
   box-shadow: 0 0 40px rgba(0, 0, 0, 0.6);
 }
@@ -47,7 +81,7 @@ body {
   line-height: 1;
   font-weight: 800;
   letter-spacing: 4px;
-  color: #7aa2f7;
+  color: var(--accent);
 }
 
 .panel-section {
@@ -59,7 +93,7 @@ body {
 .label {
   font-size: 10px;
   letter-spacing: 2px;
-  color: #555570;
+  color: var(--label);
   font-weight: 600;
 }
 
@@ -67,14 +101,14 @@ body {
   font-family: 'Courier New', Courier, monospace;
   font-size: 26px;
   font-weight: 700;
-  color: #7aa2f7;
+  color: var(--accent);
   letter-spacing: 1px;
 }
 
 #next-canvas {
   display: block;
-  border: 1px solid #2a2a3a;
-  background: #1a1a25;
+  border: 1px solid var(--canvas-border);
+  background: var(--canvas-bg);
   border-radius: 4px;
 }
 
@@ -88,20 +122,20 @@ body {
 
 .controls li {
   font-size: 12px;
-  color: #888;
+  color: var(--controls-text);
   display: flex;
   align-items: center;
   gap: 4px;
 }
 
 kbd {
-  background: #22223a;
-  border: 1px solid #3a3a5a;
+  background: var(--kbd-bg);
+  border: 1px solid var(--kbd-border);
   border-radius: 3px;
   padding: 1px 6px;
   font-size: 11px;
   font-family: inherit;
-  color: #aaa;
+  color: var(--kbd-text);
 }
 
 /* ---- Overlay ---- */
@@ -157,4 +191,20 @@ kbd {
 
 #restart-btn:hover {
   background: #9bbdff;
+}
+
+/* ---- Botón de tema ---- */
+#theme-btn {
+  background: var(--btn-bg);
+  color: var(--btn-text);
+  border: 1px solid var(--btn-border);
+  border-radius: 6px;
+  padding: 6px 10px;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+#theme-btn:hover {
+  border-color: var(--accent);
 }
